@@ -1,0 +1,134 @@
+[build-system]
+requires = ["setuptools>=45", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "telecloner"
+version = "2.0.0"
+description = "Advanced Telegram Media Cloning Bot with visual progress tracking"
+readme = "README.md"
+license = {file = "LICENSE"}
+authors = [
+    {name = "TeleCloner Team", email = "contact@telecloner.dev"},
+]
+maintainers = [
+    {name = "TeleCloner Team", email = "contact@telecloner.dev"},
+]
+keywords = [
+    "telegram",
+    "bot",
+    "media",
+    "download",
+    "upload",
+    "clone",
+    "compression",
+    "progress",
+    "telethon",
+    "video",
+    "image",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Communications :: Chat",
+    "Topic :: Internet",
+    "Topic :: Multimedia :: Video",
+    "Topic :: Multimedia :: Graphics",
+]
+requires-python = ">=3.8"
+dependencies = [
+    "telethon>=1.24.0",
+    "python-dotenv>=0.19.0",
+    "tgcrypto>=1.2.0",
+    "ffmpeg-python>=0.2.0",
+]
+
+[project.optional-dependencies]
+enhanced = ["Pillow>=9.0.0"]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-asyncio>=0.21.0",
+    "mypy>=1.0.0",
+    "black>=22.0.0",
+    "flake8>=4.0.0",
+]
+docs = [
+    "sphinx>=5.0.0",
+    "sphinx-rtd-theme>=1.2.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/yourusername/telecloner"
+Documentation = "https://github.com/yourusername/telecloner/wiki"
+Repository = "https://github.com/yourusername/telecloner.git"
+"Bug Tracker" = "https://github.com/yourusername/telecloner/issues"
+
+[project.scripts]
+telecloner = "telecloner.bot_new:main"
+
+[tool.setuptools]
+packages = ["telecloner"]
+
+[tool.setuptools.package-data]
+telecloner = [
+    "*.md",
+    "*.txt",
+    "*.json",
+]
+
+[tool.black]
+line-length = 88
+target-version = ['py38']
+include = '\.pyi?$'
+extend-exclude = '''
+/(
+  # directories
+  \.eggs
+  | \.git
+  | \.hg
+  | \.mypy_cache
+  | \.tox
+  | \.venv
+  | build
+  | dist
+)/
+'''
+
+[tool.mypy]
+python_version = "3.8"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+
+[tool.pytest.ini_options]
+minversion = "6.0"
+addopts = "-ra -q --strict-markers"
+testpaths = ["tests"]
+markers = [
+    "slow: marks tests as slow (deselect with '-m \"not slow\"')",
+    "integration: marks tests as integration tests",
+]
+
+[tool.coverage.run]
+source = ["telecloner"]
+omit = [
+    "*/tests/*",
+    "*/test_*",
+    "setup.py",
+]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "raise AssertionError",
+    "raise NotImplementedError",
+]

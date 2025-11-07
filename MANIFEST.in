@@ -1,0 +1,18 @@
+include README.md
+include LICENSE
+include CHANGELOG.md
+include CONTRIBUTING.md
+include requirements.txt
+include setup.py
+include .env.example
+recursive-include telecloner *.py
+recursive-include telecloner/video *.py
+recursive-include telecloner/handlers *.py
+recursive-include telecloner/services *.py
+global-exclude *.pyc
+global-exclude __pycache__
+global-exclude .git*
+global-exclude .env
+global-exclude *.session
+global-exclude downloads
+global-exclude tests
